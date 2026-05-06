@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ace Padel Academy — Book a Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a3a2a;
+    --green-mid: #2d5c40;
+    --green-light: #4a8c5c;
+    --gold: #c8a84b;
+    --gold-light: #e8c87a;
+    --cream: #f5f0e8;
+    --cream-dark: #ede5d4;
+    --white: #ffffff;
+    --text-dark: #1a1a18;
+    --text-mid: #3d3d38;
+    --text-muted: #7a7a70;
+    --red: #c0392b;
+    --red-light: #f8eae8;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 16px rgba(26,58,42,0.10);
+    --shadow-card: 0 4px 24px rgba(26,58,42,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--green);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .header-inner {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'DM Serif Display', serif;
+    color: var(--white);
+    font-size: 17px;
+    line-height: 1.1;
+  }
+
+  .logo-text span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--gold-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .header-date {
+    font-size: 12px;
+    color: var(--gold-light);
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  .header-date strong {
+    display: block;
+    font-size: 14px;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* HERO STRIP */
+  .hero {
+    background: linear-gradient(135deg, var(--green-mid) 0%, var(--green) 100%);
+    padding: 24px 20px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(200,168,75,0.3);
+  }
+
+  .hero-inner { max-width: 480px; margin: 0 auto; }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .hero p {
+    font-size: 13px;
+    color: rgba(245,240,232,0.75);
+    max-width: 280px;
+    margin: 0 auto 16px;
+    line-height: 1.6;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .stat-pill {
+    background: rgba(200,168,75,0.15);
+    border: 1px solid rgba(200,168,75,0.35);
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stat-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* DAY NAV */
+  .day-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--cream-dark);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .day-nav::-webkit-scrollbar { display: none; }
+
+  .day-nav-inner {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 12px;
+  }
+
+  .day-btn {
+    flex: 0 0 auto;
+    padding: 12px 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: center;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    min-width: 56px;
+  }
+
+  .day-btn strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 1px;
+  }
+
+  .day-btn.active {
+    color: var(--green);
+    border-bottom-color: var(--green);
+  }
+
+  .day-btn.active strong { font-weight: 600; }
+
+  /* MAIN */
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 8px 0 12px;
+  }
+
+  /* SESSION CARD */
+  .session-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: transform 0.15s;
+  }
+
+  .session-card:not(.is-full):hover { transform: translateY(-1px); }
+
+  .session-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px 10px;
+    gap: 12px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .time-badge {
+    background: var(--green);
+    color: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    text-align: center;
+    flex-shrink: 0;
+    min-width: 58px;
+  }
+
+  .time-badge .time {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .time-badge .duration {
+    font-size: 10px;
+    opacity: 0.75;
+    margin-top: 2px;
+  }
+
+  .session-info { flex: 1; }
+
+  .session-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+  }
+
+  .session-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+
+  .level-chip { background: #e8f4ee; color: #1a6b3a; }
+  .court-chip { background: #e8eef8; color: #1a3a7a; }
+
+  .capacity-row {
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cap-bar {
+    flex: 1;
+    height: 5px;
+    background: var(--cream-dark);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .cap-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: var(--green-light);
+    transition: width 0.4s ease;
+  }
+
+  .cap-fill.warn { background: #e07b2a; }
+  .cap-fill.full { background: var(--red); }
+
+  .cap-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .cap-text strong {
+    color: var(--text-dark);
+    font-weight: 600;
+  }
+
+  /* SLOTS */
+  .slots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 4px 16px 14px;
+  }
+
+  .slot {
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    position: relative;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .slot.taken {
+    background: var(--cream);
+    border-color: transparent;
+  }
+
+  .slot.empty {
+    cursor: pointer;
+    border-style: dashed;
+    border-color: #c8cfc8;
+  }
+
+  .slot.empty:hover {
+    border-color: var(--green-light);
+    background: #f0f9f3;
+  }
+
+  .slot.booking-active {
+    border-color: var(--green);
+    background: #eaf6ef;
+    grid-column: span 2;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .slot-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .taken .slot-num { background: var(--green); color: var(--white); }
+  .empty .slot-num { background: var(--cream-dark); color: var(--text-muted); }
+
+  .slot-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .slot-empty-text {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* INLINE BOOKING FORM */
+  .booking-form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .booking-input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .booking-input-row input {
+    flex: 1;
+    border: 1.5px solid var(--green-light);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    background: var(--white);
+    color: var(--text-dark);
+    transition: border-color 0.2s;
+  }
+
+  .booking-input-row input:focus {
+    border-color: var(--green);
+  }
+
+  .booking-input-row input::placeholder { color: var(--text-muted); }
+
+  .btn-book {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 9px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .btn-book:hover { background: var(--green-mid); }
+
+  .btn-cancel {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 6px;
+    padding: 0;
+    text-decoration: underline;
+  }
+
+  /* FULL OVERLAY */
+  .session-card.is-full .session-header { opacity: 0.7; }
+
+  .full-badge {
+    background: var(--red-light);
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  .full-notice {
+    padding: 10px 16px 12px;
+    font-size: 12px;
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--red-light);
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--green);
+    color: var(--white);
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 200;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ERROR */
+  .input-error {
+    font-size: 11px;
+    color: var(--red);
+    margin-top: 5px;
+  }
+
+  /* FOOTER */
+  footer {
+    position: fixed;
+    bottom: 0;
+    left: 0; right: 0;
+    background: var(--white);
+    border-top: 1px solid var(--cream-dark);
+    padding: 10px 20px 14px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  footer strong { color: var(--green); font-weight: 600; }
+
+  @media (min-width: 480px) {
+    .slots-grid { grid-template-columns: repeat(3, 1fr); }
+    .slot.booking-active { grid-column: span 3; }
+  }
+
+  /* DUAL COURT BLOCK */
+  .dual-court-block {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .dual-court-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px 10px;
+    gap: 12px;
+    border-bottom: 2px solid var(--gold);
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+  }
+
+  .dual-court-header .time-badge {
+    background: rgba(200,168,75,0.25);
+    border: 1px solid var(--gold);
+  }
+
+  .dual-court-header .session-title { color: var(--white); }
+
+  .dual-court-header .session-meta .level-chip,
+  .dual-court-header .session-meta .court-chip {
+    background: rgba(255,255,255,0.15);
+    color: var(--gold-light);
+  }
+
+  .dual-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--gold-light);
+  }
+
+  .dual-courts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .court-sub-card {
+    padding: 10px 12px 12px;
+    border-right: 1px solid var(--cream-dark);
+  }
+
+  .court-sub-card:last-child { border-right: none; }
+
+  .court-sub-card.is-full { opacity: 0.85; }
+
+  .court-sub-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .court-sub-card .slots-grid {
+    grid-template-columns: 1fr;
+    padding: 4px 0 0;
+    gap: 6px;
+  }
+
+  .court-sub-card .slot.booking-active { grid-column: span 1; }
+
+  .court-sub-card .capacity-row { padding: 4px 0 6px; }
+
+
+  /* AUTH PANEL */
+  .auth-panel {
+    max-width: 480px;
+    margin: 14px auto 0;
+    padding: 0 16px;
+  }
+  .auth-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 14px;
+    border: 1px solid var(--cream-dark);
+  }
+  .auth-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .auth-tab {
+    flex: 1;
+    border: 1px solid var(--cream-dark);
+    background: var(--cream);
+    color: var(--text-mid);
+    border-radius: var(--radius-sm);
+    padding: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .auth-tab.active { background: var(--green); color: var(--white); border-color: var(--green); }
+  .auth-row { display: grid; gap: 8px; margin-bottom: 8px; }
+  .auth-row input,
+  .auth-row select {
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    background: var(--white);
+    color: var(--text-dark);
+  }
+  .auth-row input:focus, .auth-row select:focus { border-color: var(--green-light); }
+  .auth-btn {
+    width: 100%;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .auth-btn.secondary { background: var(--gold); color: var(--green); }
+  .auth-btn.light { background: var(--cream); color: var(--green); border: 1px solid var(--cream-dark); }
+  .auth-help, .auth-status { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-top: 8px; }
+  .auth-status strong { color: var(--green); }
+  .hidden { display: none !important; }
+  #recaptcha-container { margin-top: 8px; }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-icon">🎾</div>
+      <div class="logo-text">
+        Ace Padel
+        <span>Academy</span>
+      </div>
+    </div>
+    <div class="header-date">
+      <strong id="today-label">Today</strong>
+      <span id="today-date"></span>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Book Your Session</h1>
+    <p>Choose a time slot and reserve your spot instantly. Limited places available.</p>
+    <div class="stats-bar">
+      <div class="stat-pill" id="open-count-pill">
+        <div class="stat-dot"></div>
+        <span id="open-count">— open spots</span>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-dot" style="background:#c0392b;"></div>
+        <span id="full-count">— sessions full</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<section class="auth-panel">
+  <div class="auth-card" id="auth-card">
+    <div id="logged-out-auth">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="signup-tab" type="button" onclick="showAuthMode('signup')">Sign up</button>
+        <button class="auth-tab" id="login-tab" type="button" onclick="showAuthMode('login')">Log in</button>
+      </div>
+
+      <div id="signup-box">
+        <div class="auth-row">
+          <input id="signup-name" type="text" placeholder="Full name" autocomplete="name">
+          <input id="signup-phone" type="tel" placeholder="Phone e.g. +201001234567" autocomplete="tel">
+          <input id="signup-password" type="password" placeholder="Create password (6+ characters)" autocomplete="new-password">
+          <select id="signup-level" autocomplete="off">
+            <option value="" disabled selected>Select your level</option>
+            <option value="Private">Private</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+          <button class="auth-btn" id="create-account-btn" type="button" onclick="createAccountWithPhonePassword()">Create account</button>
+        </div>
+        <div class="auth-help">Signup now creates the account directly with phone number + password. No SMS/reCAPTCHA is used, so the Firebase SMS 503 error is avoided.</div>
+      </div>
+
+      <div id="login-box" class="hidden">
+        <div class="auth-row">
+          <input id="login-phone" type="tel" placeholder="Phone e.g. +201001234567" autocomplete="tel">
+          <input id="login-password" type="password" placeholder="Password" autocomplete="current-password">
+          <button class="auth-btn" type="button" onclick="loginWithPhonePassword()">Log in</button>
+        </div>
+        <div class="auth-help">No SMS is sent during login. Use the same phone and password created during signup.</div>
+      </div>
+    </div>
+
+    <div id="logged-in-auth" class="hidden">
+      <div class="auth-status">Logged in as <strong id="auth-user-name">User</strong><br><span id="auth-user-phone"></span><br>Level: <strong id="auth-user-level">—</strong></div>
+      <div class="auth-row" style="margin-top:10px;">
+        <select id="edit-level" autocomplete="off">
+          <option value="Private">Private</option>
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+          <option value="D">D</option>
+        </select>
+        <button class="auth-btn secondary" type="button" onclick="updateUserLevel()">Update level</button>
+      </div>
+      <button class="auth-btn light" type="button" onclick="logoutUser()">Log out</button>
+    </div>
+  </div>
+</section>
+
+<div class="day-nav">
+  <div class="day-nav-inner" id="day-nav"></div>
+</div>
+
+<main id="sessions-container"></main>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <strong>Ace Padel Academy</strong> · All bookings are live &amp; shared in real-time
+</footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, doc, setDoc, getDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBpyac8gQCVLeyKKnQb4tQIJ-WHhVtzitw",
+    authDomain: "padel-schedule-88d5c.firebaseapp.com",
+    projectId: "padel-schedule-88d5c",
+    storageBucket: "padel-schedule-88d5c.firebasestorage.app",
+    messagingSenderId: "32194524646",
+    appId: "1:32194524646:web:65d63a9de4ca09e42bd227"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+  console.log('Ace Padel Auth mode: Email/Password only. No SMS or reCAPTCHA is used in this file.');
+  const STORAGE_KEY = 'ace_padel_bookings_v3';
+  const TODAY = new Date();
+
+  // Google Sheets connection:
+  // 1) Open the Google Sheet template.
+  // 2) Extensions > Apps Script.
+  // 3) Paste the Apps Script code I provided.
+  // 4) Deploy as Web App and paste the /exec URL below.
+  const GOOGLE_SHEET_WEB_APP_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+
+
+  let currentUser = null;
+  let currentProfile = null;
+  let isCreatingSignupAccount = false;
+
+  function normalizePhone(phone) {
+    return phone.trim().replace(/\s+/g, '');
+  }
+
+  function phoneToEmail(phone) {
+    const clean = normalizePhone(phone).replace(/[^0-9]/g, '');
+    return `${clean}@phone.acepadel.local`;
+  }
+
+  function setAuthMessage(msg) {
+    showToast(msg);
+  }
+
+  function showAuthMode(mode) {
+    document.getElementById('signup-box').classList.toggle('hidden', mode !== 'signup');
+    document.getElementById('login-box').classList.toggle('hidden', mode !== 'login');
+    document.getElementById('signup-tab').classList.toggle('active', mode === 'signup');
+    document.getElementById('login-tab').classList.toggle('active', mode === 'login');
+  }
+
+  async function createAccountWithPhonePassword() {
+    if (isCreatingSignupAccount) return;
+
+    const name = document.getElementById('signup-name').value.trim();
+    const phone = normalizePhone(document.getElementById('signup-phone').value);
+    const password = document.getElementById('signup-password').value;
+    const level = document.getElementById('signup-level').value;
+    const sendBtn = document.getElementById('create-account-btn');
+
+    if (name.length < 2) return setAuthMessage('Please enter your full name.');
+    if (!phone.startsWith('+') || phone.length < 10) return setAuthMessage('Enter phone number with country code, e.g. +201001234567');
+    if (password.length < 6) return setAuthMessage('Password must be at least 6 characters.');
+    if (!level) return setAuthMessage('Please select your level.');
+
+    try {
+      isCreatingSignupAccount = true;
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Creating...';
+      }
+
+      const email = phoneToEmail(phone);
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      const user = result.user;
+
+      await setDoc(doc(db, 'users', user.uid), {
+        name,
+        phone,
+        level,
+        phoneLoginEmail: email,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      setAuthMessage('Account created. You are logged in.');
+    } catch (err) {
+      console.error('Signup error:', err);
+      if (err.code === 'auth/email-already-in-use') {
+        setAuthMessage('This phone number already has an account. Please log in.');
+      } else if (err.code === 'auth/weak-password') {
+        setAuthMessage('Password must be at least 6 characters.');
+      } else if (err.code === 'auth/operation-not-allowed') {
+        setAuthMessage('Enable Email/Password provider in Firebase Authentication.');
+      } else {
+        setAuthMessage('Could not create account. Check Firebase Email/Password auth and internet connection.');
+      }
+    } finally {
+      isCreatingSignupAccount = false;
+      if (sendBtn) {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Create account';
+      }
+    }
+  }
+
+  async function loginWithPhonePassword() {
+    const phone = normalizePhone(document.getElementById('login-phone').value);
+    const password = document.getElementById('login-password').value;
+    if (!phone || !password) return setAuthMessage('Enter phone and password.');
+
+    try {
+      await signInWithEmailAndPassword(auth, phoneToEmail(phone), password);
+      setAuthMessage('Logged in successfully.');
+    } catch (err) {
+      console.error('Phone password login error:', err);
+      setAuthMessage('Wrong phone number or password.');
+    }
+  }
+
+  async function logoutUser() {
+    await signOut(auth);
+    setAuthMessage('Logged out.');
+  }
+
+  async function loadUserProfile(user) {
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    return snap.exists() ? snap.data() : { name: 'User', phone: '', level: '' };
+  }
+
+  async function updateUserLevel() {
+    if (!currentUser) return setAuthMessage('Please log in first.');
+    const level = document.getElementById('edit-level').value;
+    if (!level) return setAuthMessage('Please select your level.');
+
+    try {
+      await setDoc(doc(db, 'users', currentUser.uid), {
+        level,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      currentProfile = { ...(currentProfile || {}), level };
+      document.getElementById('auth-user-level').textContent = level;
+      setAuthMessage('Level updated successfully.');
+    } catch (err) {
+      console.error('Update level error:', err);
+      setAuthMessage('Could not update level. Check Firebase rules.');
+    }
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    currentProfile = null;
+    if (user) {
+      currentProfile = await loadUserProfile(user);
+      document.getElementById('logged-out-auth').classList.add('hidden');
+      document.getElementById('logged-in-auth').classList.remove('hidden');
+      document.getElementById('auth-user-name').textContent = currentProfile.name || 'User';
+      document.getElementById('auth-user-phone').textContent = currentProfile.phone || user.phoneNumber || '';
+      document.getElementById('auth-user-level').textContent = currentProfile.level || 'Not selected';
+      document.getElementById('edit-level').value = currentProfile.level || 'Private';
+    } else {
+      document.getElementById('logged-out-auth').classList.remove('hidden');
+      document.getElementById('logged-in-auth').classList.add('hidden');
+    }
+    renderSessions();
+  });
+
+  // Private sessions 10:00–15:00 (1hr, 1 slot) | Group levels A–D: 16:00–22:00 (90min, dual courts)
+  const SESSIONS_TEMPLATE = [
+    { id: 's1', time: '10:00', duration: '60 min', title: 'Private Session', label: 'Private', slots: 1, court: 'Court A' },
+    { id: 's2', time: '11:00', duration: '60 min', title: 'Private Session', label: 'Private', slots: 1, court: 'Court B' },
+    { id: 's3', time: '12:00', duration: '60 min', title: 'Private Session', label: 'Private', slots: 1, court: 'Court A' },
+    { id: 's4', time: '13:00', duration: '60 min', title: 'Private Session', label: 'Private', slots: 1, court: 'Court B' },
+    { id: 's5', time: '14:00', duration: '60 min', title: 'Private Session', label: 'Private', slots: 1, court: 'Court A' },
+    { id: 's6', time: '15:00', duration: '60 min', title: 'Private Session', label: 'Private', slots: 1, court: 'Court B' },
+    // Group sessions — Level A · 16:00–17:30 · Both courts simultaneously
+    { id: 'g1a', time: '16:00', duration: '90 min', title: 'Level A', label: 'Group', slots: 3, court: 'Court A' },
+    { id: 'g1b', time: '16:00', duration: '90 min', title: 'Level A', label: 'Group', slots: 3, court: 'Court B' },
+    // Group sessions — Level B · 17:30–19:00 · Both courts simultaneously
+    { id: 'g2a', time: '17:30', duration: '90 min', title: 'Level B', label: 'Group', slots: 3, court: 'Court A' },
+    { id: 'g2b', time: '17:30', duration: '90 min', title: 'Level B', label: 'Group', slots: 3, court: 'Court B' },
+    // Group sessions — Level C · 19:00–20:30 · Both courts simultaneously
+    { id: 'g3a', time: '19:00', duration: '90 min', title: 'Level C', label: 'Group', slots: 3, court: 'Court A' },
+    { id: 'g3b', time: '19:00', duration: '90 min', title: 'Level C', label: 'Group', slots: 3, court: 'Court B' },
+    // Group sessions — Level D · 20:30–22:00 · Both courts simultaneously
+    { id: 'g4a', time: '20:30', duration: '90 min', title: 'Level D', label: 'Group', slots: 3, court: 'Court A' },
+    { id: 'g4b', time: '20:30', duration: '90 min', title: 'Level D', label: 'Group', slots: 3, court: 'Court B' },
+  ];
+  function getDayKey(dateOffset) {
+    const d = new Date(TODAY);
+    d.setDate(d.getDate() + dateOffset);
+    return d.toISOString().slice(0, 10);
+  }
+
+  // Firestore live cache. Each document in the "slots" collection is one session for one day.
+  // Document ID format: YYYY-MM-DD::sessionId, for example 2026-04-30::s1
+  let firestoreData = {};
+
+  function loadData() {
+    return firestoreData;
+  }
+
+  async function saveSessionBookings(dayKey, sessionId, bookings) {
+    const key = getSessionKey(dayKey, sessionId);
+    await setDoc(doc(db, "slots", key), {
+      dayKey,
+      sessionId,
+      bookings,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+  }
+
+  function getSessionKey(dayKey, sessionId) {
+    return `${dayKey}::${sessionId}`;
+  }
+
+  function getBookings(data, dayKey, sessionId) {
+    return data[getSessionKey(dayKey, sessionId)] || [];
+  }
+
+  let currentDayOffset = 0;
+  let activeBookingSlot = null; // { sessionId, slotIndex }
+
+  function buildDayNav() {
+    const nav = document.getElementById('day-nav');
+    const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    nav.innerHTML = '';
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(TODAY);
+      d.setDate(d.getDate() + i);
+      const btn = document.createElement('button');
+      btn.className = 'day-btn' + (i === 0 ? ' active' : '');
+      btn.innerHTML = `<strong>${d.getDate()}</strong>${days[d.getDay()]}<br><small>${months[d.getMonth()]}</small>`;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentDayOffset = i;
+        activeBookingSlot = null;
+        renderSessions();
+      });
+      nav.appendChild(btn);
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function updateStats(dayKey) {
+    const data = loadData();
+    let open = 0, full = 0;
+    SESSIONS_TEMPLATE.forEach(s => {
+      const booked = getBookings(data, dayKey, s.id).filter(Boolean).length;
+      if (booked >= s.slots) full++;
+      else open += (s.slots - booked);
+    });
+    document.getElementById('open-count').textContent = open + ' open spots';
+    document.getElementById('full-count').textContent = full + ' sessions full';
+  }
+
+  function renderSessions() {
+    const dayKey = getDayKey(currentDayOffset);
+    const data = loadData();
+    const container = document.getElementById('sessions-container');
+
+    updateStats(dayKey);
+
+    const privates = SESSIONS_TEMPLATE.filter(s => s.label === 'Private');
+    const groups = SESSIONS_TEMPLATE.filter(s => s.label === 'Group');
+
+    container.innerHTML = '';
+
+    // Private Sessions
+    if (privates.length) {
+      const labelEl = document.createElement('div');
+      labelEl.className = 'section-label';
+      labelEl.textContent = '🎾 Private Sessions';
+      container.appendChild(labelEl);
+
+      privates.forEach(s => {
+        const bookings = getBookings(data, dayKey, s.id);
+        const taken = bookings.filter(Boolean).length;
+        const isFull = taken >= s.slots;
+        const fillPct = Math.round((taken / s.slots) * 100);
+        const fillClass = fillPct >= 100 ? 'full' : fillPct >= 75 ? 'warn' : '';
+        const card = document.createElement('div');
+        card.className = 'session-card' + (isFull ? ' is-full' : '');
+        card.innerHTML = `
+          <div class="session-header">
+            <div class="time-badge">
+              <div class="time">${s.time}</div>
+              <div class="duration">${s.duration}</div>
+            </div>
+            <div class="session-info">
+              <div class="session-title">${s.title}</div>
+              <div class="session-meta">
+                <span class="meta-chip level-chip">${s.label}</span>
+                <span class="meta-chip court-chip">${s.court}</span>
+              </div>
+            </div>
+            ${isFull ? '<div class="full-badge">Full</div>' : ''}
+          </div>
+          <div class="capacity-row">
+            <div class="cap-bar"><div class="cap-fill ${fillClass}" style="width:${fillPct}%"></div></div>
+            <div class="cap-text"><strong>${taken}</strong>/${s.slots} ${s.slots === 1 ? 'player' : 'players'}</div>
+          </div>
+          ${isFull ? `<div class="full-notice">⛔ This session is fully booked</div>` : ''}
+          <div class="slots-grid" id="slots-${s.id}"></div>
+        `;
+        container.appendChild(card);
+        renderSlots(card.querySelector(`#slots-${s.id}`), s, dayKey, bookings, isFull);
+      });
+    }
+
+    // Group Sessions — dual courts per level
+    if (groups.length) {
+      const labelEl = document.createElement('div');
+      labelEl.className = 'section-label';
+      labelEl.textContent = '🏆 Group Sessions — Dual Courts';
+      container.appendChild(labelEl);
+
+      const levels = ['Level A', 'Level B', 'Level C', 'Level D'];
+      levels.forEach(levelTitle => {
+        const pair = groups.filter(s => s.title === levelTitle);
+        if (!pair.length) return;
+
+        const time = pair[0].time;
+        const duration = pair[0].duration;
+        const levelKey = levelTitle.replace(' ', '');
+
+        const levelBlock = document.createElement('div');
+        levelBlock.className = 'dual-court-block';
+        levelBlock.innerHTML = `
+          <div class="dual-court-header">
+            <div class="time-badge">
+              <div class="time">${time}</div>
+              <div class="duration">${duration}</div>
+            </div>
+            <div class="session-info">
+              <div class="session-title">${levelTitle} <span class="dual-label">· 2 Courts</span></div>
+              <div class="session-meta">
+                <span class="meta-chip level-chip">Group</span>
+                <span class="meta-chip court-chip">Court A + B</span>
+              </div>
+            </div>
+          </div>
+          <div class="dual-courts-row" id="dual-row-${levelKey}"></div>
+        `;
+        container.appendChild(levelBlock);
+
+        const row = levelBlock.querySelector(`#dual-row-${levelKey}`);
+        pair.forEach(s => {
+          const bookings = getBookings(data, dayKey, s.id);
+          const taken = bookings.filter(Boolean).length;
+          const isFull = taken >= s.slots;
+          const fillPct = Math.round((taken / s.slots) * 100);
+          const fillClass = fillPct >= 100 ? 'full' : fillPct >= 75 ? 'warn' : '';
+
+          const courtCard = document.createElement('div');
+          courtCard.className = 'court-sub-card' + (isFull ? ' is-full' : '');
+          courtCard.innerHTML = `
+            <div class="court-sub-header">
+              <span class="meta-chip court-chip" style="font-size:12px;font-weight:600;">${s.court}</span>
+              ${isFull ? '<div class="full-badge">Full</div>' : ''}
+            </div>
+            <div class="capacity-row">
+              <div class="cap-bar"><div class="cap-fill ${fillClass}" style="width:${fillPct}%"></div></div>
+              <div class="cap-text"><strong>${taken}</strong>/${s.slots} players</div>
+            </div>
+            ${isFull ? `<div class="full-notice">⛔ Fully booked</div>` : ''}
+            <div class="slots-grid" id="slots-${s.id}"></div>
+          `;
+          row.appendChild(courtCard);
+          renderSlots(courtCard.querySelector(`#slots-${s.id}`), s, dayKey, bookings, isFull);
+        });
+      });
+    }
+  }
+
+  function getUserBookingForDay(dayKey, excludeSessionId = null, excludeSlotIndex = null) {
+    if (!currentUser) return null;
+
+    const data = loadData();
+
+    for (const session of SESSIONS_TEMPLATE) {
+      const sessionBookings = getBookings(data, dayKey, session.id);
+
+      for (let i = 0; i < sessionBookings.length; i++) {
+        if (excludeSessionId === session.id && excludeSlotIndex === i) continue;
+
+        const booking = sessionBookings[i];
+        if (booking && typeof booking === 'object' && booking.uid === currentUser.uid) {
+          return { session, slotIndex: i, booking };
+        }
+      }
+    }
+
+    return null;
+  }
+
+  function renderSlots(grid, session, dayKey, bookings, isFull) {
+    grid.innerHTML = '';
+
+    const isActiveSession = activeBookingSlot && activeBookingSlot.sessionId === session.id;
+    const userDailyBooking = getUserBookingForDay(dayKey);
+
+    for (let i = 0; i < session.slots; i++) {
+      const booking = bookings[i] || null;
+      const name = booking ? (typeof booking === 'string' ? booking : booking.name) : null;
+      const isActiveSlot = isActiveSession && activeBookingSlot.slotIndex === i;
+
+      const slot = document.createElement('div');
+
+      if (isActiveSlot) {
+        slot.className = 'slot booking-active';
+        slot.innerHTML = `
+          <div class="booking-form-label">Reservation name for slot ${i + 1}</div>
+          <div class="booking-input-row">
+            <input type="text" id="name-input-${session.id}-${i}" placeholder="Enter reservation name" maxlength="32" autocomplete="name" value="${currentProfile?.name ? escapeHtml(currentProfile.name) : ''}" />
+            <button class="btn-book" onclick="confirmBooking('${session.id}','${dayKey}',${i})">Reserve</button>
+          </div>
+          <div id="input-error-${session.id}-${i}" class="input-error"></div>
+          <button class="btn-cancel" onclick="cancelBookingUI()">Cancel</button>
+        `;
+        setTimeout(() => {
+          const inp = document.getElementById(`name-input-${session.id}-${i}`);
+          if (inp) inp.focus();
+        }, 50);
+      } else if (name) {
+        slot.className = 'slot taken';
+        slot.innerHTML = `
+          <div class="slot-num">${i + 1}</div>
+          <div class="slot-name">${escapeHtml(name)}</div>
+        `;
+      } else {
+        slot.className = 'slot empty';
+        slot.innerHTML = `
+          <div class="slot-num">${i + 1}</div>
+          <div class="slot-empty-text">${isFull ? 'Full' : (userDailyBooking ? 'One/day limit' : 'Available')}</div>
+        `;
+        if (!isFull) {
+          slot.addEventListener('click', () => {
+            const existingBooking = getUserBookingForDay(dayKey);
+            if (existingBooking) {
+              showToast(`You already booked ${existingBooking.session.time} ${existingBooking.session.title} today.`);
+              return;
+            }
+            activeBookingSlot = { sessionId: session.id, slotIndex: i };
+            renderSessions();
+          });
+        }
+      }
+
+      grid.appendChild(slot);
+    }
+  }
+
+
+  async function logReservationToGoogleSheet(payload) {
+    if (!GOOGLE_SHEET_WEB_APP_URL || GOOGLE_SHEET_WEB_APP_URL.includes('PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE')) {
+      console.warn('Google Sheet Web App URL is not set. Reservation saved only to Firebase.');
+      return;
+    }
+
+    try {
+      const body = new URLSearchParams();
+      Object.entries(payload).forEach(([key, value]) => body.append(key, value ?? ''));
+
+      await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body
+      });
+    } catch (err) {
+      console.error('Google Sheet logging error:', err);
+      showToast('Reservation saved, but Google Sheet logging failed.');
+    }
+  }
+
+  async function confirmBooking(sessionId, dayKey, slotIndex) {
+    const input = document.getElementById(`name-input-${sessionId}-${slotIndex}`);
+    const errorEl = document.getElementById(`input-error-${sessionId}-${slotIndex}`);
+    const name = input.value.trim();
+
+    if (!currentUser) {
+      errorEl.textContent = 'Please sign up or log in before booking.';
+      showToast('Please log in before booking.');
+      return;
+    }
+
+    const existingBooking = getUserBookingForDay(dayKey, sessionId, slotIndex);
+    if (existingBooking) {
+      errorEl.textContent = `You already reserved a session today: ${existingBooking.session.time} ${existingBooking.session.title}.`;
+      showToast('Only one reservation per user per day is allowed.');
+      return;
+    }
+
+    if (!name) {
+      errorEl.textContent = 'Please enter the reservation name for this spot.';
+      input.focus();
+      return;
+    }
+
+    if (name.length < 2) {
+      errorEl.textContent = 'Reservation name must be at least 2 characters.';
+      input.focus();
+      return;
+    }
+
+    const data = loadData();
+    const key = getSessionKey(dayKey, sessionId);
+    const bookings = Array.isArray(data[key]) ? [...data[key]] : [];
+    while (bookings.length <= slotIndex) bookings.push(null);
+
+    if (bookings[slotIndex]) {
+      errorEl.textContent = 'This slot was just taken. Please choose another.';
+      return;
+    }
+
+    bookings[slotIndex] = {
+      name,
+      phone: currentProfile?.phone || currentUser.phoneNumber || '',
+      level: currentProfile?.level || '',
+      uid: currentUser.uid,
+      bookedAt: new Date().toISOString()
+    };
+
+    activeBookingSlot = null;
+    const session = SESSIONS_TEMPLATE.find(s => s.id === sessionId);
+    showToast(`✅ Reserved! ${name} · ${session.time} ${session.title}`);
+
+    // Optimistic update, then Firestore confirms in real time.
+    firestoreData[key] = bookings;
+    renderSessions();
+
+    try {
+      await saveSessionBookings(dayKey, sessionId, bookings);
+
+      await logReservationToGoogleSheet({
+        timestamp: new Date().toISOString(),
+        reservationDate: dayKey,
+        sessionId,
+        sessionTime: session.time,
+        duration: session.duration,
+        sessionTitle: session.title,
+        sessionType: session.label,
+        court: session.court,
+        slotNumber: String(slotIndex + 1),
+        reservationName: name,
+        userName: currentProfile?.name || '',
+        phone: currentProfile?.phone || currentUser.phoneNumber || '',
+        level: currentProfile?.level || '',
+        uid: currentUser.uid,
+        bookedAt: bookings[slotIndex].bookedAt
+      });
+    } catch (err) {
+      console.error('Firebase booking error:', err);
+      showToast('❌ Booking was not saved. Check Firebase rules.');
+    }
+  }
+
+  function cancelBookingUI() {
+    activeBookingSlot = null;
+    renderSessions();
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function setHeaderDate() {
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const d = TODAY;
+    document.getElementById('today-label').textContent = 'Today';
+    document.getElementById('today-date').textContent = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+  }
+
+  // Support Enter key in booking input
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && activeBookingSlot) {
+      confirmBooking(activeBookingSlot.sessionId, getDayKey(currentDayOffset), activeBookingSlot.slotIndex);
+    }
+    if (e.key === 'Escape' && activeBookingSlot) cancelBookingUI();
+  });
+
+  // Make functions available to inline onclick handlers because this is a module script.
+  window.confirmBooking = confirmBooking;
+  window.cancelBookingUI = cancelBookingUI;
+  window.showAuthMode = showAuthMode;
+  window.createAccountWithPhonePassword = createAccountWithPhonePassword;
+  window.sendSignupCode = createAccountWithPhonePassword; // backward-compatible alias; does NOT send SMS
+  window.loginWithPhonePassword = loginWithPhonePassword;
+  window.logoutUser = logoutUser;
+  window.updateUserLevel = updateUserLevel;
+
+  onSnapshot(collection(db, "slots"), (snapshot) => {
+    const nextData = {};
+    snapshot.forEach((docSnap) => {
+      const value = docSnap.data();
+      if (Array.isArray(value.bookings)) {
+        nextData[docSnap.id] = value.bookings;
+      }
+    });
+    firestoreData = nextData;
+    renderSessions();
+  }, (err) => {
+    console.error('Firebase realtime listener error:', err);
+    showToast('❌ Cannot read Firebase. Check Firestore rules.');
+  });
+
+  setHeaderDate();
+  buildDayNav();
+  renderSessions();
+</script>
+</body>
+</html>
